@@ -98,7 +98,7 @@ The main domain feature. It contains:
 
 ### `src/features/crypto`, `src/features/sports`, `src/features/politics`
 
-Small category page features. They reuse the shared EventsGrid from the events feature and pass a category filter.
+Small category page features. They reuse the shared `EventsGrid` from the events feature and pass a category filter.
 
 ### `src/components`
 
@@ -128,7 +128,7 @@ Server fetch
 
 The polling function runs through the server side to avoid browser CORS issues with the external API.
 
-##Realtime approach
+## Realtime approach
 
 The assignment allows WebSocket updates or a convincing simulation.
 
@@ -143,17 +143,7 @@ I chose polling because it is simple, reliable for this task, and enough to demo
 
 ## UI approach
 
-The UI is inspired by Polymarket's dark theme:
-
-- dark app shell
-- category navigation
-- market cards
-- probability/chance visualization
-- event detail page with market outcome rows
-- skeleton loading states
-- responsive grid layout
-
-Only the dark theme is implemented to keep the scope focused.
+The UI follows Polymarket's dark visual direction: compact navigation, dark cards, market-focused hierarchy, event cards, and event detail pages with outcome rows and probability visualization.
 
 ## Storybook
 
@@ -165,22 +155,21 @@ Run it with:
 pnpm storybook
 ```
 
+Open http://localhost:6006.
+
 ## State management
 
 No global client state manager was introduced.
 
-TanStack Query is used for server state: fetching, caching, polling, loading states, and error states.
+TanStack Query is used for server state: fetching, caching, polling, and error states.
 
-Jotai was not added because the current scope does not require independent global client state. The main state in this assignment is remote API data, which fits TanStack Query better
+Jotai was not added because the current scope does not require independent global client state. The main state in this assignment is remote API data, which fits TanStack Query better.
 
 ## Trade-offs and limitations
 
 - WebSocket integration was not implemented; realtime behavior is simulated with polling.
 - Trading actions are visual only and do not submit real orders.
-- Historical price charts are not implemented.
 - The UI mirrors the Polymarket experience, but it is not a full product clone.
-- API response parsing is based on the current Gamma API response shape.
-- Only the requested core categories are implemented.
 - Dark theme only.
 
 ## Notes
