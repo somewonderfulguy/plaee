@@ -3,29 +3,28 @@
 import Image from 'next/image'
 
 import { Title, ErrorMessage } from '@/components'
+import { safeJsonParse } from '@/utils'
 
 import { type Event, useEvent } from '../../api'
 import { MarketOutcomeRow } from '../../components/MarketOutcomeRow'
 import styles from './EventPageClient.module.css'
 
-function selectEventPage(data: Event) {
-  return {
-    title: data.title,
-    image: data.image,
-    markets: data.markets
-      .filter((m) => m.outcomePrices)
-      .map((m) => ({
-        id: m.id,
-        name: m.groupItemTitle || m.question,
-        probability: Math.round(
-          parseFloat(JSON.parse(m.outcomePrices)[0]) * 100,
-        ),
-        volume: m.volumeNum,
-        icon: m.icon || m.image,
-      }))
-      .sort((a, b) => b.probability - a.probability),
-  }
-}
+const selectEventPage = (data: Event) => ({
+  title: data.title,
+  image: data.image,
+  markets: data.markets
+    .filter((m) => m.outcomePrices)
+    .map((m) => ({
+      id: m.id,
+      name: m.groupItemTitle || m.question,
+      probability: Math.round(
+        parseFloat(safeJsonParse(m.outcomePrices, [])[0]) * 100,
+      ),
+      volume: m.volumeNum,
+      icon: m.icon || m.image,
+    }))
+    .sort((a, b) => b.probability - a.probability),
+})
 
 type Props = {
   id: string

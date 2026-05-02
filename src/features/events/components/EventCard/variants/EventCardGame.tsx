@@ -122,7 +122,7 @@ export const EventCardGame = ({
               {tag && (
                 <>
                   <span className={styles.separator}>·</span>
-                  <Link className={styles.tagLink} href={`/sports/${tag.slug}`}>
+                  <Link className={styles.tagLink} href={`/sports`}>
                     {tag.label}
                   </Link>
                 </>

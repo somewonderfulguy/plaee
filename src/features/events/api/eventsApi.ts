@@ -16,4 +16,4 @@ export const getEvents = (category?: Exclude<Category, 'all'>) => {
 }
 
 export const getEventBySlug = (slug: string) =>
-  request<Event>(`${baseEventsUrl}/slug/${slug}`)
+  request<Event>(`${baseEventsUrl}/slug/${slug}`, { cache: 'no-store' })

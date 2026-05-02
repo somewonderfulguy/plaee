@@ -32,10 +32,7 @@ const MarketRow = ({
     <div className={styles.marketRow}>
       <div className={styles.marketName}>
         <div className={styles.marketNameInner}>
-          <Link
-            className={styles.marketNameLink}
-            href={`/event/${eventSlug}/${market.slug}`}
-          >
+          <Link className={styles.marketNameLink} href={`/event/${eventSlug}`}>
             <p className={styles.marketNameText}>{market.groupItemTitle}</p>
           </Link>
         </div>
