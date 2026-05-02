@@ -1,0 +1,202 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  height: 42px;
+}
+
+.iconWrap {
+  position: relative;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 7.2px;
+  flex-shrink: 0;
+}
+
+.icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7.2px;
+}
+
+.titleRow {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.titleWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleLink {
+  display: flex;
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+
+  color: #e5e5e5;
+  letter-spacing: -0.09px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.title {
+  composes: ellipsis from '@/styles/ellipsis.module.css';
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  font-size: 0.875rem;
+  font-weight: 590;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+
+  .titleLink:hover & {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.gaugeWrap {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.gaugeInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  gap: 8px;
+  margin-left: 8px;
+  margin-right: 4px;
+}
+
+.gaugeLabels {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform: translateY(-28px);
+}
+
+.gaugePercent {
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-align: center;
+  color: #e5e5e5;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.02em;
+}
+
+.gaugeLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #7b8996;
+  text-align: center;
+  line-clamp: 2;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  height: 62px;
+}
+
+.btnYes,
+.btnNo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  height: 40px;
+  padding: 8px;
+  border-radius: 7.2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.btnYes {
+  background-color: color-mix(in srgb, #22c55e 15%, transparent);
+  color: #16a34a;
+
+  &:hover {
+    background-color: #16a34a;
+    color: #fff;
+  }
+}
+
+.btnNo {
+  background-color: color-mix(in srgb, #ef4444 9%, transparent);
+  color: #ef4444;
+
+  &:hover {
+    background-color: #ef4444;
+    color: #fff;
+  }
+}
+
+.btnLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, #6b7280);
+  white-space: nowrap;
+}
+
+.volume {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+  line-height: 16px;
+  height: 28px;
+}

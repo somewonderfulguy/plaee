@@ -1,0 +1,22 @@
+.nav {
+  display: flex;
+}
+
+.link {
+  padding: 4px 12px;
+  color: rgb(123, 137, 150);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.09px;
+  text-decoration: none;
+  line-height: 20px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+
+  &:hover,
+  &.active {
+    color: rgb(229, 229, 229);
+  }
+}

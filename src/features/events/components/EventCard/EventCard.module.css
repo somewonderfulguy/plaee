@@ -1,0 +1,19 @@
+.card {
+  display: block;
+  height: 180px;
+  width: 100%;
+
+  border: 0.8px solid #242b32;
+  border-radius: calc(0.7rem + 4px);
+
+  padding: 12px 12px 8px 12px;
+
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+
+  background-color: #1e2428;
+  &:hover {
+    background-color: #242b32;
+    transform: translateY(-1px);
+  }
+}

@@ -1,0 +1,277 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 8px;
+  height: 42px;
+  line-height: 20px;
+}
+
+.iconWrap {
+  overflow: hidden;
+  border-radius: 7.2px;
+  position: relative;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.icon {
+  object-fit: cover;
+  border-radius: 7.2px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.titleWrap {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 16px;
+  justify-content: space-between;
+  cursor: default;
+}
+
+.titleInner {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.titleLink {
+  height: fit-content;
+  width: 100%;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+}
+
+.titleLinkInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.title {
+  composes: ellipsis from '@/styles/ellipsis.module.css';
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  color: #e5e5e5;
+
+  font-size: 0.875rem;
+  font-weight: 590;
+  letter-spacing: -0.09px;
+  width: fit-content;
+  overflow: hidden;
+  text-wrap: pretty;
+  min-width: 0;
+
+  .titleLink:hover & {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.markets {
+  position: relative;
+  height: 71px;
+  width: 100%;
+  margin-top: 2px;
+  padding-bottom: 4px;
+}
+
+.marketRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.marketRow:first-child {
+  margin-bottom: 8px;
+}
+
+.marketName {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.marketNameInner {
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 440;
+  color: #e5e5e5;
+}
+
+.marketNameLink {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover p {
+    text-decoration: underline;
+  }
+}
+
+.marketNameText {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  word-break: break-all;
+}
+
+.marketActions {
+  flex-shrink: 0;
+}
+
+.marketActionsInner {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  align-items: center;
+}
+
+.marketPercent {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e5e5e5;
+  margin-right: 4px;
+}
+
+.btnYes,
+.btnNo {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    opacity 150ms;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 5.2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  position: relative;
+  height: 27px;
+  padding: 0 14px;
+  width: 40px;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.btnLabel {
+  transition: opacity 150ms;
+  opacity: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 36px;
+  font-size: 0.75rem;
+
+  .btnYes:hover &,
+  .btnNo:hover & {
+    opacity: 0;
+  }
+}
+
+.btnHoverLabel {
+  font-size: 0.75rem;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 150ms;
+  opacity: 0;
+
+  .btnYes:hover &,
+  .btnNo:hover & {
+    opacity: 1;
+  }
+}
+
+.btnYes {
+  background-color: color-mix(in srgb, #22c55e 15%, transparent);
+  color: #16a34a;
+
+  &:hover {
+    background-color: #16a34a;
+    color: #fff;
+  }
+}
+
+.btnNo {
+  background-color: color-mix(in srgb, #ef4444 9%, transparent);
+  color: #ef4444;
+
+  &:hover {
+    background-color: #ef4444;
+    color: #fff;
+  }
+}
+
+.meta {
+  display: flex;
+  width: 100%;
+  font-size: 0.75rem;
+  color: #7b8996;
+  position: relative;
+  align-items: center;
+}
+
+.metaInner {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.volume {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+  height: 28px;
+}
+
+.volumeAmount {
+  text-transform: uppercase;
+}

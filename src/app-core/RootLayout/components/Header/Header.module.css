@@ -1,0 +1,33 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+
+  background-color: #15191d;
+  border-bottom: 1px solid #242b32;
+}
+
+.headerInner {
+  max-width: var(--max-app-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  height: 68px;
+  transform: translateY(2px);
+}
+
+.logo {
+  display: block;
+  width: 161px;
+  height: 26px;
+  padding: 0 10px;
+  color: #fff;
+  fill: none;
+  cursor: pointer;
+  overflow: hidden;
+}

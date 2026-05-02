@@ -1,0 +1,15 @@
+.skeletonIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+}
+
+.skeletonTitle {
+  height: 24px;
+  width: 300px;
+}
+
+.skeletonMarket {
+  height: 80px;
+  border-radius: 8px;
+}

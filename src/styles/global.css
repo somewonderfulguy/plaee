@@ -1,0 +1,8 @@
+:root {
+  --max-app-width: 1350px;
+}
+
+body {
+  background-color: #15191d;
+  color: #e5e5e5;
+}
