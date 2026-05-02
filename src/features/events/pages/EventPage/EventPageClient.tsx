@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+
 import { Title, ErrorMessage } from '@/components'
 
 import { type Event, useEvent } from '../../api'
@@ -55,7 +57,13 @@ export const EventPageClient = ({ id, initialEvent, pollingFn }: Props) => {
     <div className={styles.page}>
       <div className={styles.header}>
         <div className={styles.eventIconWrap}>
-          <img className={styles.eventIcon} src={image} alt={title} />
+          <Image
+            className={styles.eventIcon}
+            src={image}
+            alt={title}
+            width={64}
+            height={64}
+          />
         </div>
         <Title className={styles.title}>{title}</Title>
       </div>

@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 import styles from './MarketOutcomeRow.module.css'
 
 export type MarketOutcomeRowProps = {
@@ -22,7 +24,13 @@ export const MarketOutcomeRow = ({
   <div className={styles.row}>
     {icon && (
       <div className={styles.iconWrap}>
-        <img className={styles.icon} src={icon} alt={name} />
+        <Image
+          className={styles.icon}
+          src={icon}
+          alt={name}
+          width={32}
+          height={32}
+        />
       </div>
     )}
 

@@ -10,7 +10,9 @@ export const getEvents = (category?: Exclude<Category, 'all'>) => {
 
   if (category) params.set('tag_slug', category)
 
-  return request<EventListItem[]>(`${baseEventsUrl}?${params.toString()}`)
+  return request<EventListItem[]>(`${baseEventsUrl}?${params.toString()}`, {
+    cache: 'no-store',
+  })
 }
 
 export const getEventBySlug = (slug: string) =>

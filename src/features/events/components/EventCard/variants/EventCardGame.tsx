@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { CSSProperties } from 'react'
 
@@ -41,7 +42,13 @@ export const EventCardGame = ({
         <div className={styles.teamRow}>
           <div className={styles.teamInfo}>
             <div className={styles.teamIconWrap}>
-              <img className={styles.teamIcon} src={home.icon} alt="" />
+              <Image
+                className={styles.teamIcon}
+                src={home.icon}
+                alt=""
+                width={32}
+                height={32}
+              />
             </div>
             <p className={styles.teamName}>{home.groupItemTitle}</p>
           </div>
@@ -51,7 +58,13 @@ export const EventCardGame = ({
         <div className={styles.teamRow}>
           <div className={styles.teamInfo}>
             <div className={styles.teamIconWrap}>
-              <img className={styles.teamIcon} src={away.icon} alt="" />
+              <Image
+                className={styles.teamIcon}
+                src={away.icon}
+                alt=""
+                width={32}
+                height={32}
+              />
             </div>
             <p className={styles.teamName}>{away.groupItemTitle}</p>
           </div>

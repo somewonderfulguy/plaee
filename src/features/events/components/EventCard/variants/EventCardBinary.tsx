@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import styles from './EventCardBinary.module.css'
@@ -61,7 +62,13 @@ export const EventCardBinary = ({
     <div className={styles.root}>
       <div className={styles.header}>
         <div className={styles.iconWrap}>
-          <img className={styles.icon} src={icon} alt={`${title} card icon`} />
+          <Image
+            className={styles.icon}
+            src={icon}
+            alt={`${title} card icon`}
+            width={64}
+            height={64}
+          />
         </div>
 
         <div className={styles.titleRow}>
